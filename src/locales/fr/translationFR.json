@@ -1,0 +1,17 @@
+{  
+    "business":{
+        "title": "entreprises"
+ 
+    },
+    "overview":{
+        "title": "Bonjour",
+        "description": "Voici ce qui se passe avec votre projet aujourd'hui"
+    },
+    "account":{
+        "title": "Compte",
+        "profile": "Profil",
+        "yourRole": "Ton rôle : "
+    }
+        
+ 
+}

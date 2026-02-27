@@ -1,0 +1,148 @@
+service: bz-admin-app 
+
+plugins:
+  - serverless-s3-sync
+  - serverless-build-client
+  - serverless-cloudfront-invalidate
+  # - serverless-domain-manager
+#  - serverless-plugin-typescript
+#   - serverless-plugin-optimize
+#   - serverless-offline
+#   - serverless-deployment-bucket
+
+package:
+  individually: true
+  
+custom: 
+  region: ${opt:region, 'us-east-1'}
+  stage: ${opt:stage, 'dev'}
+  ACCOUNT_ID: ${aws:accountId}
+  s3Bucket: bz-admin-app-${self:custom.ACCOUNT_ID}
+  cloudfrontInvalidate:
+    - distributionIdKey: 'cloudFrontDistributionId'
+      items:
+        - "/index.html"
+  buildClient:
+    environment: ${file(./serverless/environment.yml):${self:custom.stage}}
+    packager: npm
+    command: run build
+    cwd: src
+    verbose: true
+  s3Sync:
+    # A simple configuration for copying static assets
+    - bucketName: ${self:custom.s3Bucket} # required
+      localDir: build # required
+  DomainName: ${ssm:Domain_Name}
+  Certificate: ${ssm:Certificate_Arn}
+  # customDomain:
+  #   apiType: http
+  #   endpointType: regional
+  #   domainName: admin.${ssm:Domain_Name} #${self:custom.apiDomain.${self:provider.stage}}
+  #   basePath: ""
+  #   stage: ${self:custom.stage}
+  #   certificateArn: ${ssm:Certificate_Arn}
+  #   createRoute53Record: false
+  #   autoDomain: false
+
+provider:
+  name: aws
+  runtime: nodejs12.x
+  region: ${self:custom.region}
+  stage: ${self:custom.stage}
+
+resources:
+  Resources:
+    AdminWebAppS3Bucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        BucketName: ${self:custom.s3Bucket}
+        AccessControl: PublicRead
+        WebsiteConfiguration:
+          IndexDocument: index.html
+          ErrorDocument: index.html
+    AdminWebAppS3BucketPolicy:
+      Type: AWS::S3::BucketPolicy
+      Properties:
+        Bucket:
+          Ref: AdminWebAppS3Bucket
+        PolicyDocument:
+          Statement:
+            - Sid: PublicReadGetObject
+              Effect: Allow
+              Principal: "*"
+              Action:
+              - s3:GetObject
+              Resource: arn:aws:s3:::${self:custom.s3Bucket}/*
+    WebAppCloudFrontDistribution:
+      Type: AWS::CloudFront::Distribution
+      Properties:
+        DistributionConfig:
+          Aliases:
+          - admin.${self:custom.DomainName}
+          Origins:
+            - DomainName: ${self:custom.s3Bucket}.s3.amazonaws.com
+              Id: WebApp
+              CustomOriginConfig:
+                HTTPPort: 80
+                HTTPSPort: 443
+                OriginProtocolPolicy: https-only
+          Enabled: 'true'
+          DefaultRootObject: index.html
+          CustomErrorResponses:
+            - ErrorCode: 404
+              ResponseCode: 200
+              ResponsePagePath: /index.html
+          DefaultCacheBehavior:
+            AllowedMethods:
+              - DELETE
+              - GET
+              - HEAD
+              - OPTIONS
+              - PATCH
+              - POST
+              - PUT
+            TargetOriginId: WebApp
+            ForwardedValues:
+              QueryString: 'false'
+              Cookies:
+                Forward: none
+            ViewerProtocolPolicy: redirect-to-https
+          ViewerCertificate:
+            AcmCertificateArn: ${self:custom.Certificate}
+            SslSupportMethod: sni-only
+            
+    AdminAppDnsRecord:
+      DependsOn: 
+      - WebAppCloudFrontDistribution
+      Type: AWS::Route53::RecordSet
+      Properties: 
+        AliasTarget: 
+          DNSName: !GetAtt WebAppCloudFrontDistribution.DomainName
+          HostedZoneId: Z2FDTNDATAQYW2
+        HostedZoneName: ${self:custom.DomainName}.
+        Name: admin.${self:custom.DomainName}
+        Type: A
+
+
+
+    # AdminAppDnsRecord:
+    #   Type: "AWS::Route53::RecordSet"
+    #   Properties:
+    #     HostedZoneId: Z02554922DFSSKWB5SQXU
+    #     AliasTarget:
+    #       DNSName: d1pwcc2o8zcuo4.cloudfront.net
+    #         # Fn::GetAtt:
+    #         #   - cloudFrontDistributionId
+    #         #   - DomainName
+    #       HostedZoneId: Z02554922DFSSKWB5SQXU
+    #     # HostedZoneName: ${ssm:Domain_Name}
+    #     Name: admin.${ssm:Domain_Name}
+    #     Type: 'A'
+  ## In order to print out the hosted domain via `serverless info` we need to define the DomainName output for CloudFormation
+  Outputs:
+    cloudFrontDistributionId:
+      Value:
+        Ref: WebAppCloudFrontDistribution
+    WebAppCloudFrontDistributionOutput:
+      Value:
+        'Fn::GetAtt': [ WebAppCloudFrontDistribution, DomainName ]

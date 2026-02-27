@@ -1,0 +1,162 @@
+{
+    "business": {
+        "title": "Business List",
+        "breadcrum": "Businesses"
+    },
+    "overview": {
+        "title": "Hello",
+        "description": "Here's what's happening with your projects today"
+    },
+    "account": {
+        "title": "Account",
+        "profile": "Profile",
+        "yourRole": "Your role : ",
+        "yourBiz": "Your Business : "
+    },
+    "plugin": {
+        "title": "Plugin",
+        "formTitle": "Create Plugin"
+    },
+    "metatag": {
+        "title": "Tags",
+        "formTitle": "Create Tag",
+        "associationTitle": "Deal Tag Association"
+    },
+    "outlet": {
+        "title": "Outlet List"
+    },
+    "userAccess": {
+        "title": "User Permission",
+        "list": "List",
+        "edit": "Edit",
+        "create": "Create",
+        "manager_list": "Manager List",
+        "add_manager": "Add Manager",
+        "update_manager": "Update Manager"
+    },
+    "button": {
+        "save": "Save",
+        "update": "Update",
+        "cancel": "Cancel",
+        "create": "Create",
+        "edit": "Edit",
+        "addMore": "Add More",
+        "schedule": "Schedule",
+        "search": "Search",
+        "choosePicture": "Choose Picture",
+        "uploadImage": "Upload Image",
+        "add": "Add",
+        "back": "Back",
+        "confirm": "Confirm",
+        "skipPayment": "Skip Payment & Proceed"
+    },
+    "dropdown": {
+        "active": "Active",
+        "inactive": "Inactive"
+    },
+    "service": {
+        "title": "Browse Services",
+        "search": "Search Services"
+    },
+    "businessForm": {
+        "businessOwnerDetail": "Business Owner Detail",
+        "uploadImagewithmin1024*768": "Upload Image with min 1024*768"
+    },
+    "address": "Address",
+    "add": "Add",
+    "confirmDialog": {
+        "service": {
+            "active": "handleOk",
+            "inactive": "handleClose"
+        },
+        "outlet": {
+            "active": "Are you sure? You want to Activate this Outlet!",
+            "inactive": "Are you sure? You want to Deactivate this Outlet!"
+        },
+        "business": {
+            "active": "Are you sure? You want to Activate this Business!",
+            "inactive": "Are you sure? You want to Deactivate this Business!"
+        },
+        "manager": {
+            "active": "handleOk",
+            "inactive": "handleClose"
+        }
+    },
+    "paymentDetail": "Payment Details",
+    "themeSetting": "Theme Colors Setting",
+    "noTagText": "You have not added any tags here for the items or deals. Please select on the 'Add Tag' to add custom tags for the items or deals",
+    "noDealTagText": "No deals are added here. Please click on the 'Add Deal Tag' to view here",
+    "noPromolistText": "No promocodes are added here. Please click on the 'Add Promocode' to view here",
+    "noCustomerText": "Please enter customer name and phone number/email to create a booking.",
+    "reservationMessages": {
+        "planNotAvailable": "This plan is not available for Selected Time. Please choose another Time.",
+        "serviceNotAvailable": "This plan is not available for this service on the selected Date. Please choose another date.",
+        "resetPlanServiceCategory": "Please select the plan again to continue with your booking.",
+        "bookingExpired": "Your time has passed the current time. please choose another time",
+        "NoPlanSelected": "Please Select a plan to proceed.",
+        "noService": "Please select service category to proceed",
+        "noTimeSlotAvailable": "No Time Slots Available",
+        "noResource": "No Venue Resource Available.",
+        "noDescription": "Please select Service Description to view available Venue Resources",
+        "addWaitlist": "Lanes are not available for the particular Service right now. Do you want to add customer in waitlist?",
+        "waitlistNote": "*Note: If customer agrees to enter into waitlist they have to make partial payment and it is not refundable. Terms & Condition Applied*.",
+        "noPlans": "No Plans Available",
+        "disabledPlan": "This plan is no longer available, please do not change the plan.",
+        "invalidConfigTitle": "Plan configuration has changed",
+        "invalidConfigBody": "Please click on the reset button below and select the guest again to proceed"
+    },
+    "giftCard": {
+        "invalid": "Invalid Code. Please try again"
+    },
+    "splitPayment": {
+        "title": "Split Payment",
+        "confirmTitle": "Split Payment Confirmation",
+        "msg": "Please ensure that the payment is split for the current Payable Amount.",
+        "splitEven": "Split Evenly",
+        "reset": "Reset Amount",
+        "split": "Split Amount",
+        "confirmMsgTitle": "Are you sure you want to split the amount?",
+        "confirmMsgBody": "Once confirmed, you wont be able to remove it for the current payable amount.",
+        "confirmMsgGC": "",
+        "edit": "Edit Split Details",
+        "revert": "Revert Split",
+        "processRevert": "Reverting Split...",
+        "editMsg": "Note: You can not update the booking until you adjust split amounts.",
+        "editTitle": "Update Reservation",
+        "editConfirmTitle": "Are you sure you want to update the booking? Please update split details",
+        "payableAmount": "Splitable Amount",
+        "balance": "Remaining Balance",
+        "splitAmt": "Splitted Amount",
+        "editBalance": "New Amount to be split",
+        "deleteTitle": "Delete Split Transaction",
+        "deleteConfirmMgsTitle": "Are you sure you want to delete this transaction?",
+        "deleteConfirmMsgBody": "On clicking confirm, the transaction will be deleted from the current split payment list."
+    },
+    "tipping": {
+        "title": "Add Tip",
+        "editTitle": "Edit Tip"
+    },
+    "accounting": {
+        "title": "Accounting",
+        "reset": "Reset Amounts",
+        "splitEven": "Split Amounts Evenly",
+        "planUpdateTitle": "The plan details has been updated since your last accounting details were saved.",
+        "planUpdateBody": "Click on the Refresh button for the latest updates.",
+        "resetTitle": "There is a feature upgrade since your last accounting details were saved.",
+        "resetBody": "The old data structure is no longer supported. Click on the Reset button to reset to the latest version.",
+        "addonUpdateTitle": "The addon name has been updated since your last accounting details were saved.",
+        "addonUpdateBody": "Click on the Refresh button to sync your latest changes.",
+        "updateMsg": "Make sure your changes are saved by clicking on the Update button below.",
+        "planUpdateMsg": "There are some new changes, please update the plan to save the changes.",
+        "scheduleUpdateMsg": "To link the accouting details and plan correctly, please update the plan to save the changes.",
+        "scheduleAssociateTitle": "All schedules are not linked with the accounting data.",
+        "scheduleAssociateBody": "Click on the Link Schedules button to check & add the missing schedule data.",
+        "scheduleUpdateWarningMsg": "Accounting is linked with only schedule 1 Data. Make sure your changes are saved by clicking on the Update button below.",
+        "scheduleUpdateSuccessMsg": "Accounting is successfully linked with all schedules. Make sure your changes are saved by clicking on the Update button below."
+    },
+    "buynow": {
+        "disableDefaultMsg": "The default schedule is currently enabled. Uncheck to disable it",
+        "enableDefaultMsg": "The default schedule is currently disabled. Check to enable it."
+    },
+    "warningMsg": "Refunds need to be initiated before canceling a party. Refunds are not automatically issued when canceling a party. Please navigate to the detail section to initiate a refund if needed."
+}

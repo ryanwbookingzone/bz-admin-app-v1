@@ -1,0 +1,31 @@
+default: &default
+  <<: *default
+  ENVIRONMENT: ${self:provider.stage}
+  REACT_APP_GOOGLE_API_KEY: ${ssm:Admin-Google_API_Key}
+  REACT_APP_AWS_USER_POOLS_ID: ${ssm:Admin_Cognito_User_Pool_Id}
+  REACT_APP_AWS_USER_POOLS_WEB_CLIENT_ID: ${ssm:Admin-User_Pool_Web_Client_Id}
+  REACT_APP_API_DEV_URL: ${ssm:API_Base_URL}
+  REACT_APP_AWS_COGNITO_REGION: ${ssm:Region}
+  REACT_APP_AWS_PROJECT_REGION: ${ssm:Region}
+  REACT_APP_DOMAIN_NAME: ${ssm:Domain_Name}
+  REACT_APP_PWA_URL: ${ssm:Pwa_URL}
+local:
+  <<: *default
+  LoggerDebugLevel: debug
+  # SENTRY_URL: https://b0e3daf4a8b1475894f3dbbd207077b7@o1316904.ingest.sentry.io/6569816
+dev:
+  <<: *default
+  LoggerDebugLevel: debug
+  SENTRY_URL: https://b0e3daf4a8b1475894f3dbbd207077b7@o1316904.ingest.sentry.io/6569816
+qa:
+  <<: *default
+  LoggerDebugLevel: debug
+  # SENTRY_URL: https://a7c26e4ad150444d877ae7958bf9ae71@o1306369.ingest.sentry.io/6548876
+test:
+  <<: *default
+  LoggerDebugLevel: debug
+  # SENTRY_URL: https://a7c26e4ad150444d877ae7958bf9ae71@o1306369.ingest.sentry.io/6548876
+prod:
+  <<: *default
+  LoggerDebugLevel: info
+  # SENTRY_URL: https://a7c26e4ad150444d877ae7958bf9ae71@o1306369.ingest.sentry.io/6548876

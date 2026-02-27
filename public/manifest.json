@@ -1,0 +1,22 @@
+{
+  "short_name": "Booking Zone",
+  "name": "Booking Zone Admin APP",
+  "icons": [
+    {
+      "src": "./static/logo.svg",
+      "sizes": "52x52",
+      "type": "image/svg",
+      "purpose": "any"
+    },
+    {
+      "src": "./static/logo.png",
+      "type": "image/png",
+      "sizes": "200x61",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff"
+}
